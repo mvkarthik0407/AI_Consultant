@@ -1,0 +1,15 @@
+MEETING TRANSCRIPT B — E-COMMERCE WORKFLOW & NOTIFICATIONS
+Project: ArtisanHome Marketplace Checkout Upgrade
+Client: Marcus Vance (Operations Lead, ArtisanHome)
+Consultant: Alex Rivera (AI Tech Consultant)
+Date: 2026-10-21
+Target Deadline Mentioned: 2026-12-20
+
+[00:00:22] Alex (Consultant): Hi Marcus, tell us about the checkout and notification updates you need for ArtisanHome.
+[00:01:10] Marcus (Client): Right now we only use Brilliant Directories for single-membership signups. Our artisans now want shoppers to add multiple physical home-decor items into a multi-item shopping cart and calculate real-time UPS shipping rates at checkout.
+[00:02:40] Alex (Consultant): Understood. How are payments processed today?
+[00:03:05] Marcus (Client): We already use Stripe for member billing, and we also need to make sure failed invoice retries sync automatically and that our Stripe webhook signing secret is wired properly.
+[00:04:15] Alex (Consultant): What about automated emails and order notifications?
+[00:04:50] Marcus (Client): First, we want to customize the built-in member welcome and invoice-paid email templates with merge variables. Second, when a multi-item cart order splits across two artisans, we need split-vendor order alert emails sent to our external ERP shipping webhook.
+[00:06:12] Alex (Consultant): Are there external dependencies we should watch out for?
+[00:06:45] Marcus (Client): Yes, UPS API credentials are still pending from our logistics broker, and our ERP vendor hasn't finalized their webhook payload schema yet. We'd like to target December 20, assuming those specs arrive on time.

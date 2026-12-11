@@ -1,0 +1,28 @@
+# Environments & secrets
+.env
+.env.local
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Node / Next.js
+node_modules/
+.next/
+dist/
+coverage/
+
+# Runtime SQLite databases & cached crawl assets
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+/data/
+task1-knowledge-brain/data/
+task3-meeting-to-scope/data/
+logs/

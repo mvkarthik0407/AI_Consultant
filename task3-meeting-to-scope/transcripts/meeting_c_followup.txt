@@ -1,0 +1,16 @@
+MEETING TRANSCRIPT C — FOLLOW-UP & SCOPE CHANGE REQUESTS (CONTINUES MEETING A)
+Project: GreenLeaf Organic Directory Redesign
+Client: Sarah Jenkins (Founder, GreenLeaf Organic)
+Consultant: Alex Rivera (AI Tech Consultant)
+Date: 2026-10-24
+Target Deadline Mentioned: 2026-11-25
+
+[00:00:15] Alex (Consultant): Thanks for reviewing the Phase 1 baseline, Sarah. What changes would you like to discuss before we kick off?
+[00:00:55] Sarah (Client): Good news and bad news! First, after seeing the custom AI effort, let's remove the AI semantic search from Phase 1—we don't need natural language AI search right now.
+[00:01:48] Alex (Consultant): Okay, removing AI semantic search from Phase 1. What else changed?
+[00:02:15] Sarah (Client): Second, we want to modify the mobile layout requirement: instead of a simple 1-column mobile results list, we want a custom interactive mobile map-split drawer with swipe gestures so users drag a map sheet up and down.
+[00:03:30] Alex (Consultant): Got it—that changes mobile from a built-in layout toggle to custom UI work. Anything new?
+[00:04:05] Sarah (Client): Yes, one big new addition: we just partnered with a regional co-op and need to bulk import 3,000 vendor listings from CSV, plus add custom faceted price-range slider filters on the search sidebar.
+[00:05:12] Alex (Consultant): And what about the launch date?
+[00:05:38] Sarah (Client): Our board moved the regional co-op announcement forward, so we now need everything live by November 25 instead of December 15. Can we keep the category filters, radius search, and header logo work as originally agreed?
+[00:06:20] Alex (Consultant): Yes, those baseline items remain, and we will prepare a change report flagging the new CSV import, custom price sliders, mobile map-split drawer, and November 25 deadline shift for human approval before quoting extra.

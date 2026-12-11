@@ -1,0 +1,20 @@
+{
+  "name": "task2-inbox-agent",
+  "version": "1.0.0",
+  "description": "Task 2: TypeScript Inbox Agent calling Knowledge Brain API with human review and 20-consecutive-approval autonomy",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.ts",
+    "test": "node --test tests/*.test.ts",
+    "eval": "node src/evaluation/run_eval.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

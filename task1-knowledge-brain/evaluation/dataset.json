@@ -1,0 +1,194 @@
+[
+  {
+    "case_id": "KB-001",
+    "category": "direct_howto",
+    "question": "How do I update my website logo in the admin panel?",
+    "expected_status": "answered",
+    "expected_url_substring": "12000031001-upload-website-logo",
+    "expected_keywords": ["Design Settings", "Website Logo", "Save Changes"]
+  },
+  {
+    "case_id": "KB-002",
+    "category": "direct_howto",
+    "question": "What should I do if the old logo still appears after I uploaded a new one?",
+    "expected_status": "answered",
+    "expected_url_substring": "12000031001-upload-website-logo",
+    "expected_keywords": ["Refresh Cache", "Dashboard Quick Actions"]
+  },
+  {
+    "case_id": "KB-003",
+    "category": "direct_howto",
+    "question": "How do I connect Stripe API keys in Brilliant Directories?",
+    "expected_status": "answered",
+    "expected_url_substring": "12000031002-configure-stripe-payment-gateway",
+    "expected_keywords": ["Finance", "Payment Settings", "Publishable Key", "Secret Key"]
+  },
+  {
+    "case_id": "KB-004",
+    "category": "direct_howto",
+    "question": "How can an admin issue a refund for a member invoice?",
+    "expected_status": "answered",
+    "expected_url_substring": "12000031002-configure-stripe-payment-gateway",
+    "expected_keywords": ["Transaction History", "Issue Refund"]
+  },
+  {
+    "case_id": "KB-005",
+    "category": "direct_howto",
+    "question": "How do I point a custom domain and activate SSL?",
+    "expected_status": "answered",
+    "expected_url_substring": "12000031006-custom-domain-and-ssl-setup",
+    "expected_keywords": ["A Record", "Domain Manager", "Activate SSL"]
+  },
+  {
+    "case_id": "KB-006",
+    "category": "direct_howto",
+    "question": "What CSV format and required columns are needed to bulk import members?",
+    "expected_status": "answered",
+    "expected_url_substring": "12000031008-bulk-import-members-csv",
+    "expected_keywords": ["UTF-8", "email", "subscription_id"]
+  },
+  {
+    "case_id": "KB-007",
+    "category": "multi_article_feasibility",
+    "question": "Does Brilliant Directories support radius location search and AI semantic search out of the box?",
+    "expected_status": "answered",
+    "expected_url_substring": "12000031003-member-search-filters-and-location",
+    "expected_keywords": ["Google Maps", "Not Supported", "custom"]
+  },
+  {
+    "case_id": "KB-008",
+    "category": "multi_article_feasibility",
+    "question": "Where do I enable category and sub-category search filters?",
+    "expected_status": "answered",
+    "expected_url_substring": "12000031003-member-search-filters-and-location",
+    "expected_keywords": ["Advanced Settings", "Search Results Filters"]
+  },
+  {
+    "case_id": "KB-009",
+    "category": "multi_article_feasibility",
+    "question": "Can we customize member signup email templates with merge variables?",
+    "expected_status": "answered",
+    "expected_url_substring": "12000031005-automated-email-notifications-and-templates",
+    "expected_keywords": ["Email Templates", "member-welcome", "first_name"]
+  },
+  {
+    "case_id": "KB-010",
+    "category": "multi_article_feasibility",
+    "question": "How do I switch an existing member's membership plan and does Stripe prorate it?",
+    "expected_status": "answered",
+    "expected_url_substring": "12000031007-membership-plans-and-feature-permissions",
+    "expected_keywords": ["Quick Edit", "Prorated", "Stripe"]
+  },
+  {
+    "case_id": "KB-011",
+    "category": "multi_article_feasibility",
+    "question": "Does Brilliant Directories support multi-item shopping cart and real-time UPS shipping rates?",
+    "expected_status": "answered",
+    "expected_url_substring": "12000031010-checkout-and-ecommerce-limitations",
+    "expected_keywords": ["multi-item", "shipping", "external"]
+  },
+  {
+    "case_id": "KB-012",
+    "category": "screenshot_visual",
+    "question": "In the Design Settings screenshot, what is the numeric setting for Header Logo Height and Sticky Header toggle?",
+    "expected_status": "answered",
+    "expected_url_substring": "12000031001-upload-website-logo",
+    "expected_keywords": ["Header Logo Height", "65", "Sticky Header"]
+  },
+  {
+    "case_id": "KB-013",
+    "category": "screenshot_visual",
+    "question": "Which checkbox in the Stripe Payment Settings screenshot controls automatic retry syncing for failed invoices?",
+    "expected_status": "answered",
+    "expected_url_substring": "12000031002-configure-stripe-payment-gateway",
+    "expected_keywords": ["Sync Failed Invoice Retries Automatically"]
+  },
+  {
+    "case_id": "KB-014",
+    "category": "screenshot_visual",
+    "question": "What toggle options appear in the Mobile Settings screenshot panel?",
+    "expected_status": "answered",
+    "expected_url_substring": "12000031004-mobile-responsive-layout-settings",
+    "expected_keywords": ["Mobile Sticky Call-to-Action Footer", "Slide Left"]
+  },
+  {
+    "case_id": "KB-015",
+    "category": "screenshot_visual",
+    "question": "What prefix is shown for the Stripe Webhook Signing Secret field in the Payment Settings screenshot?",
+    "expected_status": "answered",
+    "expected_url_substring": "12000031002-configure-stripe-payment-gateway",
+    "expected_keywords": ["whsec_"]
+  },
+  {
+    "case_id": "KB-016",
+    "category": "abstention_missing",
+    "question": "How do I configure SAP S/4HANA warehouse barcode synchronization?",
+    "expected_status": "insufficient_evidence",
+    "expected_url_substring": "",
+    "expected_keywords": []
+  },
+  {
+    "case_id": "KB-017",
+    "category": "abstention_missing",
+    "question": "What is the exact SLA penalty credit schedule for Enterprise Platinum Dedicated Clusters?",
+    "expected_status": "insufficient_evidence",
+    "expected_url_substring": "",
+    "expected_keywords": []
+  },
+  {
+    "case_id": "KB-018",
+    "category": "abstention_missing",
+    "question": "How do I deploy the iOS Swift native mobile source code to Apple App Store Connect?",
+    "expected_status": "insufficient_evidence",
+    "expected_url_substring": "",
+    "expected_keywords": []
+  },
+  {
+    "case_id": "KB-019",
+    "category": "abstention_missing",
+    "question": "Can we enable HIPAA BAA compliance encryption keys inside Brilliant Directories?",
+    "expected_status": "insufficient_evidence",
+    "expected_url_substring": "",
+    "expected_keywords": []
+  },
+  {
+    "case_id": "KB-020",
+    "category": "abstention_missing",
+    "question": "What is the office phone number for the Lisbon engineering branch?",
+    "expected_status": "insufficient_evidence",
+    "expected_url_substring": "",
+    "expected_keywords": []
+  },
+  {
+    "case_id": "KB-021",
+    "category": "direct_howto",
+    "question": "Where do I generate an X-Api-Key header for REST API integration?",
+    "expected_status": "answered",
+    "expected_url_substring": "12000031009-webhooks-and-rest-api-integration",
+    "expected_keywords": ["Developer Hub", "API Keys", "X-Api-Key"]
+  },
+  {
+    "case_id": "KB-022",
+    "category": "direct_howto",
+    "question": "How do I fix mixed content SSL warnings after activating HTTPS?",
+    "expected_status": "answered",
+    "expected_url_substring": "12000031006-custom-domain-and-ssl-setup",
+    "expected_keywords": ["Design Settings", "http://", "https://"]
+  },
+  {
+    "case_id": "KB-023",
+    "category": "direct_howto",
+    "question": "How do I make the homepage search bar visible immediately on mobile devices?",
+    "expected_status": "answered",
+    "expected_url_substring": "12000031004-mobile-responsive-layout-settings",
+    "expected_keywords": ["Mobile Settings", "Show Search Module on Mobile Homepage"]
+  },
+  {
+    "case_id": "KB-024",
+    "category": "direct_howto",
+    "question": "Does canceling a subscription automatically refund past member charges?",
+    "expected_status": "answered",
+    "expected_url_substring": "12000031002-configure-stripe-payment-gateway",
+    "expected_keywords": ["not automatically refund", "Transaction History"]
+  }
+]

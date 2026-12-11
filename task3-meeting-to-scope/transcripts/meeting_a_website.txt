@@ -1,0 +1,17 @@
+MEETING TRANSCRIPT A — WEBSITE IMPROVEMENTS & SEARCH EXPERIENCE
+Project: GreenLeaf Organic Directory Redesign
+Client: Sarah Jenkins (Founder, GreenLeaf Organic)
+Consultant: Alex Rivera (AI Tech Consultant)
+Date: 2026-10-20
+Target Deadline Mentioned: 2026-12-15
+
+[00:00:18] Alex (Consultant): Thanks for jumping on today, Sarah. Walk me through what is frustrating visitors on the GreenLeaf directory right now.
+[00:01:05] Sarah (Client): Honestly, our website search isn't great. Customers complain they cannot narrow down certified organic farms fast enough. We want category and sub-category filters, plus distance radius search by ZIP code so shoppers only see farms within 25 miles.
+[00:02:14] Alex (Consultant): Got it. What about how search works on mobile phones?
+[00:02:48] Sarah (Client): On mobile, visitors currently have to tap the hamburger menu just to find the search box. We want the search bar visible immediately on the mobile homepage, and maybe a cleaner 1-column mobile layout for results.
+[00:04:02] Alex (Consultant): Makes sense. Anything else on your wishlist for search?
+[00:04:35] Sarah (Client): Oh, maybe add AI semantic search too! Like where someone types "gluten-free sourdough bakery open Sunday near Portland" and it magically understands intent. Also, our team wants a custom header logo update and sticky header so our new branding stands out.
+[00:06:10] Alex (Consultant): Do you have a hard launch date or budget target in mind?
+[00:06:42] Sarah (Client): We are aiming to go live by December 15 before holiday orders pick up. Let's keep Phase 1 lean—if anything can be done with built-in Brilliant Directories settings instead of custom code, definitely tell us.
+[00:07:30] Alex (Consultant): One last check: for radius distance search, do you already have a Google Maps Places API key, and how many farms are listed today?
+[00:08:05] Sarah (Client): We have about 1,400 listings right now. We don't have the Google Maps API key set up yet, so we'll need to know what credentials you need from us.
