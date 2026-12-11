@@ -81,12 +81,19 @@ def main() -> None:
     procs.append(("Task 3 (Meeting to Scope)", subprocess.Popen(t3_cmd, cwd=ROOT / "task3-meeting-to-scope", env=env)))
     wait_for_health(f"http://127.0.0.1:{env.get('MEETING_SCOPE_PORT', '8003')}/health", "Task 3 Meeting to Scope")
 
-    # 4. Unified Next.js UI (:3000) if dependencies installed
+    # 4. Unified Next.js UI (:3000 or $PORT in cloud)
     ui_dir = ROOT / "ui"
+    ui_port = env.get("PORT", env.get("UI_PORT", "3000"))
+    prod_mode = "--prod" in sys.argv
     if (ui_dir / "node_modules").exists():
         npm_bin = "npm.cmd" if os.name == "nt" else "npm"
-        procs.append(("Unified Web UI", subprocess.Popen([npm_bin, "run", "dev"], cwd=ui_dir, env=env)))
-        print(f"  [UI] Starting Next.js console at http://127.0.0.1:{env.get('UI_PORT', '3000')}")
+        ui_args = (
+            [npm_bin, "run", "start", "--", "-H", "0.0.0.0", "-p", ui_port]
+            if prod_mode
+            else [npm_bin, "run", "dev", "--", "-p", ui_port]
+        )
+        procs.append(("Unified Web UI", subprocess.Popen(ui_args, cwd=ui_dir, env=env)))
+        print(f"  [UI] Starting Next.js console on port {ui_port} ({'prod' if prod_mode else 'dev'})")
     else:
         print("  [INFO] ui/node_modules not found. Run 'cd ui && npm install' once to enable the Web UI on :3000.")
 
