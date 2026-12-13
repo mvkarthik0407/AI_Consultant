@@ -275,6 +275,9 @@ async def run_ingestion_job(
                 allowed_host=allowed_host,
                 transport=transport,
             )
+            article_entries = [e for e in entries if "/articles/" in e.url]
+            if article_entries:
+                entries = article_entries
             mark_removed = max_pages is None
 
         if max_pages is not None:

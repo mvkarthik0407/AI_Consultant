@@ -113,7 +113,12 @@ async def process_article_images(
             description = vision_res.text
             uncertain = False
             try:
-                parsed = json.loads(vision_res.text)
+                raw_json = vision_res.text.strip()
+                if raw_json.startswith("```"):
+                    lines = raw_json.splitlines()
+                    if len(lines) >= 3:
+                        raw_json = "\n".join(lines[1:-1]).strip()
+                parsed = json.loads(raw_json)
                 desc_text = parsed.get("description", "")
                 ui_elems = parsed.get("ui_elements") or []
                 uncertain = bool(parsed.get("uncertain", False))
