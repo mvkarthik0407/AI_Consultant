@@ -78,46 +78,69 @@ async def check_requirements_feasibility(
     *,
     model: str | None = None,
 ) -> tuple[list[FeasibilityFinding], list[StructuredRequirement], float, float]:
-    """Query Task 1 Knowledge Brain for each active requirement and classify feasibility."""
+    """Query Task 1 Knowledge Brain for each active requirement and classify feasibility in one batched LLM call."""
     findings: list[FeasibilityFinding] = []
     updated_reqs: list[StructuredRequirement] = []
-    total_latency = 0.0
-    total_cost = 0.0
+    active_items: list[tuple[StructuredRequirement, KBQueryResponse]] = []
 
     for req in requirements:
         if req.title.upper().startswith("REMOVE:"):
             updated_reqs.append(req)
             continue
-
         query_q = f"Does Brilliant Directories natively support: {req.title}? Details: {req.description[:250]}"
         kb_res = await kb_client.query(query_q, top_k=4)
+        active_items.append((req, kb_res))
 
-        llm_res = await call_claude_agent(
-            system=FEASIBILITY_SYSTEM,
-            user_prompt=(
-                f"Requirement ({req.req_id}): {req.title}\nDescription: {req.description}\n\n"
-                f"Knowledge Brain Status: {kb_res.status} (unavailable={kb_res.unavailable}, needs_human={kb_res.needs_human})\n"
-                f"Answer: {kb_res.answer}\nSources: {json.dumps(kb_res.sources)}"
-            ),
-            mock_fn=lambda r=req, k=kb_res: json.dumps(_heuristic_classify(r, k)),
-            model=model,
-            max_tokens=450,
-        )
-        total_latency += llm_res.latency_ms
-        total_cost += llm_res.cost_usd
+    if not active_items:
+        return findings, updated_reqs, 0.0, 0.0
 
-        try:
-            m = re.search(r"\{[\s\S]*\}", llm_res.text)
-            parsed = json.loads(m.group(0) if m else llm_res.text)
-        except json.JSONDecodeError:
-            parsed = _heuristic_classify(req, kb_res)
-
-        valid_cls = {
-            "existing_configuration",
-            "existing_with_limitation",
-            "potential_custom_development",
-            "needs_clarification",
+    batch_prompt_items = [
+        {
+            "req_id": req.req_id,
+            "title": req.title,
+            "description": req.description,
+            "kb_status": "unavailable" if kb.unavailable else kb.status,
+            "kb_needs_human": kb.needs_human,
+            "kb_answer": kb.answer[:500],
+            "sources": [{"title": s.get("title", ""), "url": s.get("url", "")} for s in kb.sources[:3]],
         }
+        for req, kb in active_items
+    ]
+    batch_mock = {
+        req.req_id: _heuristic_classify(req, kb)
+        for req, kb in active_items
+    }
+
+    llm_res = await call_claude_agent(
+        system=(
+            FEASIBILITY_SYSTEM
+            + '\nReturn strictly a JSON object keyed by req_id: { "REQ-001": { "classification": string, "summary": string, "notes": string }, ... }'
+        ),
+        user_prompt=json.dumps(batch_prompt_items, indent=2),
+        mock_fn=lambda: json.dumps(batch_mock),
+        model=model,
+        max_tokens=1600,
+    )
+
+    try:
+        m = re.search(r"\{[\s\S]*\}", llm_res.text)
+        parsed_map = json.loads(m.group(0) if m else llm_res.text)
+        if not isinstance(parsed_map, dict):
+            parsed_map = batch_mock
+    except json.JSONDecodeError:
+        parsed_map = batch_mock
+
+    valid_cls = {
+        "existing_configuration",
+        "existing_with_limitation",
+        "potential_custom_development",
+        "needs_clarification",
+    }
+
+    for req, kb_res in active_items:
+        parsed = parsed_map.get(req.req_id)
+        if not isinstance(parsed, dict):
+            parsed = batch_mock[req.req_id]
         cls_val = parsed.get("classification", "needs_clarification")
         if cls_val not in valid_cls:
             cls_val = "needs_clarification"
@@ -125,17 +148,16 @@ async def check_requirements_feasibility(
             cls_val = "needs_clarification"
 
         evidence_urls = [str(s.get("url", "")) for s in kb_res.sources if s.get("url")]
-        finding = FeasibilityFinding(
-            req_id=req.req_id,
-            classification=cls_val,
-            summary=str(parsed.get("summary", "")),
-            evidence_urls=evidence_urls,
-            kb_status="unavailable" if kb_res.unavailable else kb_res.status,
-            notes=str(parsed.get("notes", "")),
+        findings.append(
+            FeasibilityFinding(
+                req_id=req.req_id,
+                classification=cls_val,
+                summary=str(parsed.get("summary", "")),
+                evidence_urls=evidence_urls,
+                kb_status="unavailable" if kb_res.unavailable else kb_res.status,
+                notes=str(parsed.get("notes", "")),
+            )
         )
-        findings.append(finding)
+        updated_reqs.append(req.model_copy(update={"existing_solution": cls_val}))
 
-        req_copy = req.model_copy(update={"existing_solution": cls_val})
-        updated_reqs.append(req_copy)
-
-    return findings, updated_reqs, round(total_latency, 2), round(total_cost, 6)
+    return findings, updated_reqs, round(llm_res.latency_ms, 2), round(llm_res.cost_usd, 6)

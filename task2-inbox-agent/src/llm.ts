@@ -112,9 +112,21 @@ export async function callClaude(params: {
       } catch (err) {
         lastErr = err;
         if (attempt < 2) {
-          await new Promise((r) => setTimeout(r, 400 * 2 ** attempt));
+          await new Promise((r) => setTimeout(r, 1200 * 2 ** attempt));
         }
       }
+    }
+    if (String(lastErr).includes("429") || String(lastErr).includes("503")) {
+      const text = params.mockHandler();
+      return {
+        text,
+        model: `fallback-${selectedModel}`,
+        inputTokens: Math.max(40, Math.round(params.userPrompt.length / 4)),
+        outputTokens: Math.max(30, Math.round(text.length / 4)),
+        latencyMs: Number((performance.now() - t0).toFixed(2)),
+        costUsd: 0,
+        isMock: true,
+      };
     }
     throw new Error(`Gemini API failed after retries: ${String(lastErr)}`);
   }

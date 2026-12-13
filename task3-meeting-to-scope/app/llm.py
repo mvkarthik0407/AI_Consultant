@@ -111,9 +111,20 @@ async def call_claude_agent(
             except (httpx.TimeoutException, httpx.TransportError, httpx.HTTPStatusError) as exc:
                 last_g_err = exc
                 if attempt < max_retries - 1:
-                    await asyncio.sleep(0.5 * (2**attempt))
+                    await asyncio.sleep(1.5 * (2**attempt))
                     continue
                 break
+        if "429" in str(last_g_err) or "503" in str(last_g_err):
+            text = mock_fn()
+            return AgentLLMResult(
+                text=text,
+                model=f"fallback-{selected_model}",
+                input_tokens=max(80, len(user_prompt) // 4),
+                output_tokens=max(50, len(text) // 4),
+                latency_ms=round((time.perf_counter() - t0) * 1000, 2),
+                cost_usd=0.0,
+                is_mock=True,
+            )
         raise RuntimeError(f"Gemini agent call failed after {max_retries} attempts: {last_g_err}")
 
     headers = {

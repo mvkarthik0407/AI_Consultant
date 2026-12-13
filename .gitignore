@@ -22,6 +22,7 @@ coverage/
 *.db-wal
 *.db-shm
 *.sqlite
+*.mp4
 /data/
 task1-knowledge-brain/data/
 task3-meeting-to-scope/data/

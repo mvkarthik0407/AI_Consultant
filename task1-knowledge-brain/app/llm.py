@@ -257,9 +257,13 @@ class ClaudeClient:
             except (httpx.TimeoutException, httpx.TransportError, httpx.HTTPStatusError) as exc:
                 last_error = exc
                 if attempt < max_retries - 1:
-                    await asyncio.sleep(0.5 * (2**attempt))
+                    await asyncio.sleep(1.5 * (2**attempt))
                     continue
                 break
+
+        # Graceful degradation on free-tier 429/503 quota spikes instead of HTTP 500
+        if "429" in str(last_error) or "503" in str(last_error):
+            return self._mock_complete(system=system, user_content=user_content, model=model, start=start)
 
         raise RuntimeError(f"Gemini API call failed after {max_retries} attempts: {last_error}")
 
